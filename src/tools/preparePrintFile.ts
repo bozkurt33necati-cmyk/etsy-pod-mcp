@@ -1,4 +1,4 @@
-import { existsSync, statSync } from "node:fs";
+import { existsSync, mkdirSync, statSync } from "node:fs";
 import { basename, dirname, extname, join, resolve } from "node:path";
 import sharp from "sharp";
 import { z } from "zod";
@@ -114,6 +114,7 @@ export async function preparePrintFile(rawInput: PreparePrintFileInput) {
     .png()
     .toBuffer();
 
+  mkdirSync(dirname(outputPath), { recursive: true });
   await sharp({
     create: { width: canvasW, height: canvasH, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } },
   })

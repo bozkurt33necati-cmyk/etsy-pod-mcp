@@ -10,6 +10,8 @@ npm test
 
 Open a pull request when `npm test` passes. Keep PRs focused on one change.
 
+Step-by-step guides: [adding a country](docs/adding-a-country.md) and [adding a print-on-demand platform](docs/adding-a-platform.md). The short versions follow.
+
 ## Update or add a country fee template
 
 Each country is one file: `data/fees/<iso2-lowercase>.json` (for example `data/fees/us.json`).

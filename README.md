@@ -2,7 +2,7 @@
 
 An open-source [MCP](https://modelcontextprotocol.io) server with tools for Etsy and print-on-demand (POD) sellers. It works with Claude Desktop, Claude Code, Cursor, Codex and any other MCP client.
 
-> Status: **v0.3** — four tools. See the [roadmap](#roadmap).
+> Status: **v0.4** — five tools. See the [roadmap](#roadmap).
 
 ## Tools
 
@@ -12,6 +12,7 @@ An open-source [MCP](https://modelcontextprotocol.io) server with tools for Etsy
 | `parse_us_address` | Splits a raw US address into the fields manual order forms ask for (Printify, Printful, Gelato, USPS, UPS). Runs locally; nothing is stored or sent. |
 | `validate_etsy_listing` | Checks a listing draft against Etsy's limits (title, 13 tags, variation options, personalization questions) and returns errors plus improvement advice. |
 | `prepare_print_file` | Turns a design image into a print-ready PNG for a POD preset: exact pixel size, DPI metadata, transparent canvas, optional solid-colour background removal. |
+| `prepare_print_folder` | Runs `prepare_print_file` on every image in a folder, for one or several presets at once, and reports each file. |
 
 ### `calculate_etsy_profit`
 
@@ -94,6 +95,23 @@ The result lists `verified` for the preset, so you can see which ones to double-
 
 A custom preset with the same id as a built-in one replaces it.
 
+### `prepare_print_folder`
+
+```json
+{
+  "input_dir": "C:/designs/spring",
+  "presets": ["printify-apparel-front", "amazon-merch-tshirt"],
+  "remove_background": true
+}
+```
+
+Takes the same options as `prepare_print_file`, plus `presets` (a list) and `output_dir` (default: a `print-ready` folder inside `input_dir`).
+
+- Files are named `<image>-<preset>.png` and processed one at a time, so memory stays low on small computers.
+- One broken image does not stop the run; the result lists every file as `ok`, `skipped` or `error`, with the reason.
+- Existing outputs are skipped unless `overwrite: true`, so repeating a run after adding new designs only does the new ones.
+- Sub-folders are not searched, and a run is limited to 500 images.
+
 ## Install
 
 Requires Node.js 20 or newer. Until the package is published to npm, build it from source:
@@ -137,8 +155,8 @@ codex mcp add etsy-pod -- npx -y etsy-pod-mcp
 
 - **v0.1** — `calculate_etsy_profit`, `parse_us_address`
 - **v0.2** — `validate_etsy_listing`
-- **v0.3** — `prepare_print_file` (this release)
-- **v0.4** — batch folder processing and contributor guides for new platforms
+- **v0.3** — `prepare_print_file`
+- **v0.4** — `prepare_print_folder` and contributor guides for new platforms and countries (this release)
 
 ## Development
 
@@ -148,7 +166,7 @@ npm run build
 npm test
 ```
 
-Contributions are welcome — adding a country or a supplier is mostly a JSON file. See [CONTRIBUTING.md](CONTRIBUTING.md).
+Contributions are welcome — adding a country or a supplier is mostly a JSON file. See [CONTRIBUTING.md](CONTRIBUTING.md), [adding a country](docs/adding-a-country.md) and [adding a platform](docs/adding-a-platform.md).
 
 ## Disclaimer
 

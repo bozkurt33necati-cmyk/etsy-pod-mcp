@@ -2,9 +2,10 @@ import { McpServer } from "@modelcontextprotocol/server";
 import { calculateEtsyProfit, calculateEtsyProfitInput } from "./tools/calculateEtsyProfit.js";
 import { parseUsAddress, parseUsAddressInput } from "./tools/parseUsAddress.js";
 import { preparePrintFile, preparePrintFileInput } from "./tools/preparePrintFile.js";
+import { preparePrintFolder, preparePrintFolderInput } from "./tools/preparePrintFolder.js";
 import { validateEtsyListing, validateEtsyListingInput } from "./tools/validateEtsyListing.js";
 
-export const SERVER_VERSION = "0.3.0";
+export const SERVER_VERSION = "0.4.0";
 
 function textResult(value: unknown, isError = false) {
   return {
@@ -72,6 +73,24 @@ export function createServer(): McpServer {
     async (args) => {
       try {
         return textResult(await preparePrintFile(args));
+      } catch (error) {
+        return textResult(error instanceof Error ? error.message : String(error), true);
+      }
+    },
+  );
+
+  server.registerTool(
+    "prepare_print_folder",
+    {
+      description:
+        "Run prepare_print_file on every image in a folder, for one or several presets at once. Files are processed " +
+        "one by one, one failure does not stop the run, existing outputs are skipped unless overwrite is true, " +
+        "and the result lists every file with its status. Sub-folders are not searched; at most 500 images per run.",
+      inputSchema: preparePrintFolderInput,
+    },
+    async (args) => {
+      try {
+        return textResult(await preparePrintFolder(args));
       } catch (error) {
         return textResult(error instanceof Error ? error.message : String(error), true);
       }

@@ -37,6 +37,7 @@ describe.skipIf(!existsSync(entry))("MCP server over stdio", () => {
         "calculate_etsy_profit",
         "parse_us_address",
         "prepare_print_file",
+        "prepare_print_folder",
         "validate_etsy_listing",
       ]);
 

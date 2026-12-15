@@ -78,6 +78,16 @@ describe("prepare_print_file", () => {
     expect((await pixel(result.output_path, 300, 270))[3]).toBe(0);
   });
 
+  it("creates the output folder when it does not exist", async () => {
+    const result = await preparePrintFile({
+      input_path: design,
+      preset: "tiny-poster",
+      custom_presets_file: customPresets,
+      output_path: join(dir, "new", "sub", "folder.png"),
+    });
+    expect((await sharp(result.output_path).metadata()).width).toBe(600);
+  });
+
   it("cover fills the whole canvas", async () => {
     const result = await preparePrintFile({
       input_path: design,
