@@ -1,0 +1,22 @@
+{
+  "country": "CA",
+  "name": "Canada",
+  "currency": "CAD",
+  "paymentProcessing": {
+    "rate": 0.03,
+    "fixed": 0.25,
+    "currency": "CAD"
+  },
+  "paymentProcessingInternational": {
+    "rate": 0.04,
+    "fixed": 0.25,
+    "currency": "CAD"
+  },
+  "regulatoryOperatingFeeRate": 0.005,
+  "sources": [
+    "https://help.etsy.com/hc/en-us/articles/115015628847-What-are-Payment-Processing-Fees-for-Selling-on-Etsy",
+    "https://help.etsy.com/hc/en-us/articles/1500011073202-What-is-a-Regulatory-Operating-Fee",
+    "https://help.etsy.com/hc/en-us/articles/115014483627-What-are-the-Fees-and-Taxes-for-Selling-on-Etsy"
+  ],
+  "lastVerified": "2026-12-15"
+}

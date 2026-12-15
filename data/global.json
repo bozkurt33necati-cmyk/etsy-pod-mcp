@@ -1,0 +1,14 @@
+{
+  "listingFeeUsd": 0.2,
+  "transactionFeeRate": 0.065,
+  "offsiteAds": {
+    "rateBelowThreshold": 0.15,
+    "rateAtOrAboveThreshold": 0.12,
+    "thresholdUsd": 10000,
+    "capPerOrderUsd": 100
+  },
+  "sources": [
+    "https://help.etsy.com/hc/en-us/articles/115014483627-What-are-the-Fees-and-Taxes-for-Selling-on-Etsy"
+  ],
+  "lastVerified": "2026-12-15"
+}
