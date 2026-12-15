@@ -1,4 +1,4 @@
-# etsy-pod-mcp
+﻿# etsy-pod-mcp
 
 An open-source [MCP](https://modelcontextprotocol.io) server with tools for Etsy and print-on-demand (POD) sellers. It works with Claude Desktop, Claude Code, Cursor, Codex and any other MCP client.
 
@@ -44,7 +44,7 @@ Output fields: `Full name`, `Phone number`, `Country`, `State` (`IL - Illinois`)
 Requires Node.js 20 or newer. Until the package is published to npm, build it from source:
 
 ```bash
-git clone https://github.com/<owner>/etsy-pod-mcp.git
+git clone https://github.com/bozkurt33necati-cmyk/etsy-pod-mcp.git
 cd etsy-pod-mcp
 npm install
 npm run build
