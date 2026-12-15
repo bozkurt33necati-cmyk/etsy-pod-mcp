@@ -36,6 +36,10 @@ Rules:
 
 `tests/fees.test.ts` validates every file against the schema in `src/fees.ts`, so a typo fails CI.
 
+## Update listing rules
+
+Etsy's listing limits (title, tags, variations, personalization) live in `data/listing-rules.json`, validated by `src/listingRules.ts`. When Etsy changes a limit, edit the number there, update `lastVerified`, and keep an official Etsy page in `sources`. Set `"verified": false` for any limit you could not confirm on an official page.
+
 ## Add a tool
 
 1. Create `src/tools/yourTool.ts` that exports a zod input schema and a pure function.

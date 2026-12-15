@@ -1,0 +1,42 @@
+{
+  "title": {
+    "maxCharacters": 140,
+    "recommendedMaxWords": 14,
+    "subjectiveWords": ["perfect", "best", "amazing", "awesome", "gorgeous"],
+    "sources": [
+      "https://help.etsy.com/hc/en-us/articles/115015628707-How-to-Create-a-Listing"
+    ],
+    "notes": "140 characters is Etsy's hard limit. Etsy recommends fewer than 15 words and says to avoid repetition and subjective words such as \"perfect\"; the word limit and the subjectiveWords list are advice, not limits."
+  },
+  "tags": {
+    "maxCount": 13,
+    "maxCharacters": 20,
+    "allowedPattern": "^[\\p{L}\\p{N}][\\p{L}\\p{N} '‘’-]*$",
+    "sources": [
+      "https://help.etsy.com/hc/en-us/articles/360000336307-How-to-Use-Tags-to-Get-Found-in-Search"
+    ],
+    "notes": "Tags may contain letters, numbers and spaces. An apostrophe or hyphen is allowed inside a tag but not at the start."
+  },
+  "variations": {
+    "optionMinCharacters": 1,
+    "optionMaxCharacters": 20,
+    "verified": false,
+    "sources": [
+      "https://developers.etsy.com/documentation/tutorials/personalization-migration/"
+    ],
+    "notes": "1-20 characters is Etsy's documented limit for dropdown personalization options. No official page was found that states the same limit for variation option names, so it is applied here as a project rule until someone confirms it."
+  },
+  "personalization": {
+    "maxQuestions": 5,
+    "questionTextMinCharacters": 1,
+    "questionTextMaxCharacters": 45,
+    "instructionsMaxCharacters": 120,
+    "textInputMaxAllowedCharacters": { "min": 1, "max": 1024 },
+    "dropdownOptions": { "minCount": 1, "maxCount": 30, "labelMinCharacters": 1, "labelMaxCharacters": 20 },
+    "sources": [
+      "https://developers.etsy.com/documentation/tutorials/personalization-migration/"
+    ],
+    "notes": "Text and instructions must start with a letter or number and may contain at most one word that starts with 3 or more capital letters. File upload questions are not checked yet."
+  },
+  "lastVerified": "2026-12-15"
+}

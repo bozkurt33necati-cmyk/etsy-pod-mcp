@@ -7,7 +7,7 @@ const entry = new URL("../dist/index.js", import.meta.url);
 
 // Needs `npm run build` first; CI builds before testing.
 describe.skipIf(!existsSync(entry))("MCP server over stdio", () => {
-  it("lists both tools and answers a tool call", async () => {
+  it("lists all tools and answers a tool call", async () => {
     const child = spawn(process.execPath, [entry.pathname.replace(/^\/([A-Za-z]:)/, "$1")], {
       stdio: ["pipe", "pipe", "inherit"],
     });
@@ -36,6 +36,7 @@ describe.skipIf(!existsSync(entry))("MCP server over stdio", () => {
       expect(list.result.tools.map((tool: { name: string }) => tool.name).sort()).toEqual([
         "calculate_etsy_profit",
         "parse_us_address",
+        "validate_etsy_listing",
       ]);
 
       const call = await request(3, "tools/call", {
@@ -43,6 +44,14 @@ describe.skipIf(!existsSync(entry))("MCP server over stdio", () => {
         arguments: { country: "US", item_price: 28, production_cost: 8, shipping_cost: 5.5 },
       });
       expect(JSON.parse(call.result.content[0].text).net_profit).toBe(11.39);
+
+      const listing = await request(5, "tools/call", {
+        name: "validate_etsy_listing",
+        arguments: { tags: ["this tag is far too long"] },
+      });
+      const report = JSON.parse(listing.result.content[0].text);
+      expect(report.valid).toBe(false);
+      expect(report.errors[0].code).toBe("tag_too_long");
 
       const bad = await request(4, "tools/call", { name: "calculate_etsy_profit", arguments: { item_price: -5 } });
       expect(bad.result?.isError ?? Boolean(bad.error)).toBe(true);

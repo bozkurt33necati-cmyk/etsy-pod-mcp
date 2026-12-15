@@ -1,8 +1,8 @@
-﻿# etsy-pod-mcp
+# etsy-pod-mcp
 
 An open-source [MCP](https://modelcontextprotocol.io) server with tools for Etsy and print-on-demand (POD) sellers. It works with Claude Desktop, Claude Code, Cursor, Codex and any other MCP client.
 
-> Status: **v0.1** — two tools. See the [roadmap](#roadmap).
+> Status: **v0.2** — three tools. See the [roadmap](#roadmap).
 
 ## Tools
 
@@ -10,6 +10,7 @@ An open-source [MCP](https://modelcontextprotocol.io) server with tools for Etsy
 | --- | --- |
 | `calculate_etsy_profit` | Net profit and margin for one order: country-based Etsy fees (59 countries), a sale discount, shipping income, optional Offsite Ads (15% / 12%), and POD production + shipping cost. |
 | `parse_us_address` | Splits a raw US address into the fields manual order forms ask for (Printify, Printful, Gelato, USPS, UPS). Runs locally; nothing is stored or sent. |
+| `validate_etsy_listing` | Checks a listing draft against Etsy's limits (title, 13 tags, variation options, personalization questions) and returns errors plus improvement advice. |
 
 ### `calculate_etsy_profit`
 
@@ -38,6 +39,27 @@ The result lists every fee line, total costs, `net_profit` and `margin_percent` 
 Input: `{ "address": "John Smith\n123 Main St Apt 4B\nSpringfield, IL 62704\n+1 (555) 123-4567" }`
 
 Output fields: `Full name`, `Phone number`, `Country`, `State` (`IL - Illinois`), `City`, `Street Address`, `APT/Suite/Other`, `Zipcode`. Anything it cannot find is left empty and reported in `warnings`, never guessed.
+
+### `validate_etsy_listing`
+
+Pass any of `title`, `tags`, `variations`, `personalization`; only what you pass is checked.
+
+```json
+{
+  "title": "Floral Suncatcher Window Decoration Mother's Day Gift",
+  "tags": ["floral suncatcher", "window decor", "mother's day gift"],
+  "variations": [{ "name": "Size", "options": ["Small", "Medium", "Large"] }],
+  "personalization": [
+    { "type": "text_input", "title": "Name to engrave", "instructions": "Up to 12 letters.", "max_characters": 12 },
+    { "type": "dropdown", "title": "Color", "options": ["Red", "Blue"] }
+  ]
+}
+```
+
+- **Errors** are limits Etsy enforces: a title over 140 characters, more than 13 tags, tags over 20 characters or with invalid characters, duplicate tags, personalization titles over 45 characters, instructions over 120, dropdown labels outside 1-20 characters, and similar.
+- **Improvements** are advice and never block publishing: more than 14 words in the title, repeated or subjective words, unused tag slots, single-word tags.
+- Limits live in [`data/listing-rules.json`](data/listing-rules.json) with their sources. The 1-20 character limit for variation options is a project rule that no official Etsy page confirms yet, and the tool says so in its notes.
+- Personalization file-upload questions are not checked yet.
 
 ## Install
 
@@ -80,8 +102,8 @@ codex mcp add etsy-pod -- npx -y etsy-pod-mcp
 
 ## Roadmap
 
-- **v0.1** — `calculate_etsy_profit`, `parse_us_address` (this release)
-- **v0.2** — `validate_etsy_listing` (title, tags, variations, personalization limits)
+- **v0.1** — `calculate_etsy_profit`, `parse_us_address`
+- **v0.2** — `validate_etsy_listing` (this release)
 - **v0.3** — `prepare_print_file` (crop to POD presets, 300 DPI, transparent background)
 - **v0.4** — batch folder processing and contributor guides for new platforms
 

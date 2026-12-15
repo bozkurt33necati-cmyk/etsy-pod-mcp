@@ -1,6 +1,6 @@
 {
   "name": "etsy-pod-mcp",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "MCP server with Etsy and print-on-demand tools for sellers.",
   "license": "MIT",
   "type": "module",

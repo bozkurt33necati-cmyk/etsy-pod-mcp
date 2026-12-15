@@ -1,8 +1,9 @@
 import { McpServer } from "@modelcontextprotocol/server";
 import { calculateEtsyProfit, calculateEtsyProfitInput } from "./tools/calculateEtsyProfit.js";
 import { parseUsAddress, parseUsAddressInput } from "./tools/parseUsAddress.js";
+import { validateEtsyListing, validateEtsyListingInput } from "./tools/validateEtsyListing.js";
 
-export const SERVER_VERSION = "0.1.0";
+export const SERVER_VERSION = "0.2.0";
 
 function textResult(value: unknown, isError = false) {
   return {
@@ -43,6 +44,18 @@ export function createServer(): McpServer {
       inputSchema: parseUsAddressInput,
     },
     async (args) => run(() => parseUsAddress(args)),
+  );
+
+  server.registerTool(
+    "validate_etsy_listing",
+    {
+      description:
+        "Check an Etsy listing draft against Etsy's limits: title length, 13 unique tags of up to 20 characters, " +
+        "variation options, and personalization questions. Returns errors (Etsy would reject these) and " +
+        "improvements (advice for better search visibility). Pass only the parts you want checked.",
+      inputSchema: validateEtsyListingInput,
+    },
+    async (args) => run(() => validateEtsyListing(args)),
   );
 
   return server;
