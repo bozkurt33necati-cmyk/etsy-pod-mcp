@@ -1,9 +1,10 @@
 import { McpServer } from "@modelcontextprotocol/server";
 import { calculateEtsyProfit, calculateEtsyProfitInput } from "./tools/calculateEtsyProfit.js";
 import { parseUsAddress, parseUsAddressInput } from "./tools/parseUsAddress.js";
+import { preparePrintFile, preparePrintFileInput } from "./tools/preparePrintFile.js";
 import { validateEtsyListing, validateEtsyListingInput } from "./tools/validateEtsyListing.js";
 
-export const SERVER_VERSION = "0.2.0";
+export const SERVER_VERSION = "0.3.0";
 
 function textResult(value: unknown, isError = false) {
   return {
@@ -56,6 +57,25 @@ export function createServer(): McpServer {
       inputSchema: validateEtsyListingInput,
     },
     async (args) => run(() => validateEtsyListing(args)),
+  );
+
+  server.registerTool(
+    "prepare_print_file",
+    {
+      description:
+        "Turn a design image into a print-ready PNG for a print-on-demand preset (Printify, Printful, Amazon Merch, " +
+        "or your own custom_presets.json): exact pixel size, DPI metadata, transparent canvas. Can make a " +
+        "solid-colour background transparent and trims the empty border first. Reads and writes files on this computer; " +
+        "never overwrites the source.",
+      inputSchema: preparePrintFileInput,
+    },
+    async (args) => {
+      try {
+        return textResult(await preparePrintFile(args));
+      } catch (error) {
+        return textResult(error instanceof Error ? error.message : String(error), true);
+      }
+    },
   );
 
   return server;

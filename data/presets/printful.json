@@ -1,0 +1,18 @@
+{
+  "platform": "printful",
+  "presets": [
+    {
+      "id": "printful-apparel-front",
+      "name": "Printful DTG apparel, full front (4500 x 5400)",
+      "width_px": 4500,
+      "height_px": 5400,
+      "dpi": 300,
+      "verified": false,
+      "sources": [
+        "https://www.printful.com/creating-dtg-file",
+        "https://merchtitans.com/blog/t-shirt-design-dimensions-guide"
+      ],
+      "notes": "Printful's own page confirms a transparent PNG and says most products need at least 150 DPI (300 DPI is the usual target). The 4500 x 5400 px size comes from third-party guides; check Printful's product template for the exact print area."
+    }
+  ]
+}

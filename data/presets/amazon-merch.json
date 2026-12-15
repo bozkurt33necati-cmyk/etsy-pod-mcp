@@ -1,0 +1,18 @@
+{
+  "platform": "amazon-merch",
+  "presets": [
+    {
+      "id": "amazon-merch-tshirt",
+      "name": "Amazon Merch on Demand T-shirt (4500 x 5400)",
+      "width_px": 4500,
+      "height_px": 5400,
+      "dpi": 300,
+      "verified": false,
+      "sources": [
+        "https://merchtitans.com/blog/t-shirt-design-dimensions-guide",
+        "https://merchascend.com/resources/amazon-merch-design-size-guide"
+      ],
+      "notes": "Third-party seller guides agree on 4500 x 5400 px, 300 DPI, transparent PNG. Amazon's own design guide needs a seller sign-in and could not be read, so confirm the size there."
+    }
+  ]
+}

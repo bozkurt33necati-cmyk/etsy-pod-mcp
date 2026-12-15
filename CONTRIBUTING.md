@@ -49,7 +49,32 @@ Etsy's listing limits (title, tags, variations, personalization) live in `data/l
 
 ## Add a print-on-demand supplier or platform
 
-Platform presets arrive with `prepare_print_file` in v0.3 as JSON files, and the format will be documented here when that tool lands. Until then, please open an issue describing the platform's print-area sizes, DPI and background requirements, with a link to its official spec.
+Presets are JSON files in `data/presets/`, one per platform:
+
+```json
+{
+  "platform": "gelato",
+  "presets": [
+    {
+      "id": "gelato-example",
+      "name": "Gelato example product (W x H)",
+      "width_px": 5906,
+      "height_px": 8268,
+      "dpi": 300,
+      "verified": true,
+      "sources": ["https://support.gelato.com/..."],
+      "notes": "Where the numbers come from and what to double-check."
+    }
+  ]
+}
+```
+
+1. `id` is lowercase letters, numbers and hyphens, starting with the platform name.
+2. Size is in pixels. Take it from the platform's own template or help page and list that page in `sources`.
+3. Set `"verified": true` only when an official page of the platform states the size. With third-party sources only, use `false` and say so in `notes`; the tool then warns users.
+4. `tests/preparePrintFile.test.ts` checks every built-in preset for valid fields, unique ids and at least one source.
+
+Users can also keep personal presets in a `custom_presets.json` without a pull request (see the README).
 
 ## Style
 

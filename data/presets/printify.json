@@ -1,0 +1,15 @@
+{
+  "platform": "printify",
+  "presets": [
+    {
+      "id": "printify-apparel-front",
+      "name": "Printify apparel, full front (4500 x 5400)",
+      "width_px": 4500,
+      "height_px": 5400,
+      "dpi": 300,
+      "verified": true,
+      "sources": ["https://printify.com/blog/print-file-requirements/"],
+      "notes": "Printify recommends 4500 x 5400 px at 300 DPI as a transparent PNG for full-chest apparel prints. Exact print areas differ per product and print provider; pull the product template in Printify's Product Creator for anything else and add it as a custom preset."
+    }
+  ]
+}

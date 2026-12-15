@@ -36,6 +36,7 @@ describe.skipIf(!existsSync(entry))("MCP server over stdio", () => {
       expect(list.result.tools.map((tool: { name: string }) => tool.name).sort()).toEqual([
         "calculate_etsy_profit",
         "parse_us_address",
+        "prepare_print_file",
         "validate_etsy_listing",
       ]);
 
@@ -52,6 +53,13 @@ describe.skipIf(!existsSync(entry))("MCP server over stdio", () => {
       const report = JSON.parse(listing.result.content[0].text);
       expect(report.valid).toBe(false);
       expect(report.errors[0].code).toBe("tag_too_long");
+
+      const missing = await request(6, "tools/call", {
+        name: "prepare_print_file",
+        arguments: { input_path: "does-not-exist.png", preset: "printify-apparel-front" },
+      });
+      expect(missing.result.isError).toBe(true);
+      expect(missing.result.content[0].text).toMatch(/not found/);
 
       const bad = await request(4, "tools/call", { name: "calculate_etsy_profit", arguments: { item_price: -5 } });
       expect(bad.result?.isError ?? Boolean(bad.error)).toBe(true);

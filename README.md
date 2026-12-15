@@ -2,7 +2,7 @@
 
 An open-source [MCP](https://modelcontextprotocol.io) server with tools for Etsy and print-on-demand (POD) sellers. It works with Claude Desktop, Claude Code, Cursor, Codex and any other MCP client.
 
-> Status: **v0.2** — three tools. See the [roadmap](#roadmap).
+> Status: **v0.3** — four tools. See the [roadmap](#roadmap).
 
 ## Tools
 
@@ -11,6 +11,7 @@ An open-source [MCP](https://modelcontextprotocol.io) server with tools for Etsy
 | `calculate_etsy_profit` | Net profit and margin for one order: country-based Etsy fees (59 countries), a sale discount, shipping income, optional Offsite Ads (15% / 12%), and POD production + shipping cost. |
 | `parse_us_address` | Splits a raw US address into the fields manual order forms ask for (Printify, Printful, Gelato, USPS, UPS). Runs locally; nothing is stored or sent. |
 | `validate_etsy_listing` | Checks a listing draft against Etsy's limits (title, 13 tags, variation options, personalization questions) and returns errors plus improvement advice. |
+| `prepare_print_file` | Turns a design image into a print-ready PNG for a POD preset: exact pixel size, DPI metadata, transparent canvas, optional solid-colour background removal. |
 
 ### `calculate_etsy_profit`
 
@@ -61,6 +62,38 @@ Pass any of `title`, `tags`, `variations`, `personalization`; only what you pass
 - Limits live in [`data/listing-rules.json`](data/listing-rules.json) with their sources. The 1-20 character limit for variation options is a project rule that no official Etsy page confirms yet, and the tool says so in its notes.
 - Personalization file-upload questions are not checked yet.
 
+### `prepare_print_file`
+
+```json
+{
+  "input_path": "C:/designs/rose.png",
+  "preset": "printify-apparel-front",
+  "remove_background": true,
+  "padding_percent": 5
+}
+```
+
+It writes `rose-printify-apparel-front.png` next to the source (or to `output_path`). The source file is never changed, and an existing output is only replaced with `overwrite: true`.
+
+| Preset id | Size | Confirmed by an official page? |
+| --- | --- | --- |
+| `printify-apparel-front` | 4500 x 5400 px, 300 DPI | yes (Printify) |
+| `printful-apparel-front` | 4500 x 5400 px, 300 DPI | DPI and PNG yes; size from third-party guides |
+| `amazon-merch-tshirt` | 4500 x 5400 px, 300 DPI | no; Amazon's guide needs a seller sign-in |
+
+The result lists `verified` for the preset, so you can see which ones to double-check. Gelato has no preset yet because no official size could be found; add one yourself (below) or send a pull request.
+
+- `fit: "contain"` (default) trims the empty border, scales the whole design into the print area and centres it. `fit: "cover"` fills the area and crops the overflow.
+- `remove_background` floods inwards from the image border, so same-coloured areas inside the artwork (white eyes, light glass) are kept. It needs a **solid-colour background**: it detects the colour from the corners or takes `background_color`, and it refuses to guess when the corners disagree. It does not cut out photos or gradients; that needs an ML model, which this project does not bundle.
+- Small sources are enlarged, and the result warns about the real resolution (`effective_dpi`) when it drops below what printers want.
+- **Your own presets:** put a `custom_presets.json` in the folder you run the server from, or pass `custom_presets_file`:
+
+```json
+{ "presets": [{ "id": "gelato-poster-50x70", "name": "Gelato poster 50x70 cm", "width_px": 5906, "height_px": 8268, "dpi": 300 }] }
+```
+
+A custom preset with the same id as a built-in one replaces it.
+
 ## Install
 
 Requires Node.js 20 or newer. Until the package is published to npm, build it from source:
@@ -103,8 +136,8 @@ codex mcp add etsy-pod -- npx -y etsy-pod-mcp
 ## Roadmap
 
 - **v0.1** — `calculate_etsy_profit`, `parse_us_address`
-- **v0.2** — `validate_etsy_listing` (this release)
-- **v0.3** — `prepare_print_file` (crop to POD presets, 300 DPI, transparent background)
+- **v0.2** — `validate_etsy_listing`
+- **v0.3** — `prepare_print_file` (this release)
 - **v0.4** — batch folder processing and contributor guides for new platforms
 
 ## Development
